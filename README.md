@@ -140,10 +140,15 @@ The `context_used` field shows which stored memories were retrieved for the requ
 python -m venv .venv
 ```
 
+
 Activate it:
 
 ```bash
+#MacOS
 source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
 ```
 
 ### 2. Install dependencies
@@ -155,6 +160,9 @@ pip install -r requirements.txt
 ### 3. Download the model
 
 ```bash
+ollama serve
+#If Ollama is already running in the background, this step can be skipped.
+
 ollama pull qwen3.5:0.8b
 ```
 
@@ -164,6 +172,14 @@ Make sure Ollama is running.
 
 ```bash
 uvicorn app.main:app --reload
+
+After starting the server, open the following URL in your browser:
+
+http://127.0.0.1:8000/docs
+
+This opens Swagger UI, where you can test the POST /chat endpoint.
+This project provides a backend API and does not include a separate chat frontend.
+
 ```
 
 The API will be available at:
